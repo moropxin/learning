@@ -354,64 +354,68 @@ public class ShutdownDemo {
 
 **A1.** 核心线程满了以后，线程池会立刻创建新线程，直到达到最大线程数。
 
-> 答：
+> 答：错，满了后会看队列是否满，不满进入队列，满了才创建新线程
 
 **A2.** `newFixedThreadPool` 使用的是无界队列，任务堆积可能导致 OOM。
 
-> 答：
+> 答：对，线程数范围为integer.max_value
 
 **A3.** `CallerRunsPolicy` 会让提交任务的线程自己去执行那个任务。
 
-> 答：
+> 答：对
 
 **A4.** `shutdown()` 会立刻中断正在执行的任务。
 
-> 答：
+> 答：错,shutdown()会等现在的线程跑完再关闭，nowshutdown()是立刻中断线程
 
 **A5.** `submit(Runnable)` 返回的 `Future.get()` 得到的是 `null`。
 
-> 答：
+> 答：对
 
 ### B. 选择（5 题）
 
 **B1.** 核心 2、最大 4、队列容量 2，依次提交 5 个任务，此时池中线程数是：
 A. 2　B. 3　C. 4　D. 5
 
-> 答：
+> 答：B
 
 **B2.** 默认的拒绝策略是：
 A. `CallerRunsPolicy`　B. `AbortPolicy`　C. `DiscardPolicy`　D. `DiscardOldestPolicy`
 
-> 答：
+> 答：B
 
 **B3.** 任务里抛出的异常，用 `submit` 提交时会在哪里暴露？
 A. 池内线程的控制台　B. 提交时立刻抛　C. `Future.get()` 时包成 `ExecutionException`　D. 永远不会暴露
 
-> 答：
+> 答：C
 
 **B4.** 下面哪种池子最可能因为创建过多线程导致 OOM？
 A. `newFixedThreadPool`　B. `newSingleThreadExecutor`　C. `newCachedThreadPool`　D. 自定义有界队列的池
 
-> 答：
+> 答：C
 
 **B5.** `keepAliveTime` 对谁生效（默认配置下）？
 A. 核心线程　B. 超过核心线程的那部分　C. 所有线程　D. 队列里的任务
 
-> 答：
+> 答：B
 
 ### C. 简答（3 题）
 
 **C1.** 提交一个任务后，线程池按什么顺序决定"新建线程 / 进队列 / 拒绝"？请写出四个判断。
 
-> 答：
+> 答：N1.线程数<核心数 -> 新建核心线程
+>     N2.核心满了 -> 尝试放进队列
+>     N3.队列满且线程数 < 最大线程数 -> 新建临时线程
+>     N4.队列满且达到最大线程数 -> 执行拒绝策略
 
 **C2.** 为什么《阿里巴巴 Java 开发手册》禁止用 `Executors` 创建线程池？分别说出 `newFixedThreadPool` 和 `newCachedThreadPool` 的风险。
 
-> 答：
+> 答：newFixedThreadPool用无界线程LinkedBlockingQueue，任务无上限导致OOM；newCachedThreadPool最大线程数是integer.max_value、队列是SynchronousQueue，任务来一个就新建一个线程，线程数无上限导致OOM
+> 正确做法是new ThreadPoolExecutor(...)，自定义明确七个参数+有界队列
 
 **C3.** 线程池里一个任务抛了未捕获异常，会发生什么？会对池子里的其他线程有影响吗？
 
-> 答：
+> 答：用 `execute` 提交时，异常会抛到池内那个工作线程，该线程**终止**，线程池随后**补一个新线程**继续工作——池子不会挂，但这个异常在外面完全看不到（要设 `UncaughtExceptionHandler` 或 `setUncaughtExceptionHandler`）。用 `submit` 提交时，异常被捕获并包进 `Future`，只有 `get()` 时才以 `ExecutionException` 抛出，**线程不会终止、会继续复用**。这也是"任务里必须自己 try-catch"的原因。
 
 <details>
 <summary>参考答案</summary>

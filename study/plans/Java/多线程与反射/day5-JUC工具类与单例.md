@@ -399,9 +399,9 @@ public class SingletonHolder {
 
 | 次数 | 去掉 volatile 后是否结束 |
 | --- | --- |
-| 1 | |
-| 2 | |
-| 3 | |
+| 1 | false |
+| 2 | true |
+| 3 | false |
 
 > 如果三次都结束了，说明你的 CPU/JIT 没触发优化——这**不代表代码对**。这个实验的意义是让你知道"不加 volatile 有不小的概率出错"，而不是"测一次没事就可以不加"。
 
@@ -430,64 +430,64 @@ WORD_COUNT.put("java", old == null ? 1 : old + 1);
 
 **A1.** `volatile` 能保证 `count++` 的线程安全。
 
-> 答：
+> 答：错，volatile保证可见性不保证原子性，复合操作仍不能保证线程安全
 
 **A2.** `volatile` 能保证一个线程对变量的修改，其他线程立刻可见。
 
-> 答：
+> 答：对
 
 **A3.** `ConcurrentHashMap` 允许多个线程同时读、同时写不同的桶。
 
-> 答：
+> 答：对，只锁桶头
 
 **A4.** `CountDownLatch` 的计数减到 0 之后可以重新设置再复用。
 
-> 答：
+> 答：错，一次性的
 
 **A5.** DCL 单例里 `instance` 不加 `volatile` 也可能正确，所以可以省。
 
-> 答：
+> 答：错，可能重排造成NPE，可以省但风险高
 
 ### B. 选择（5 题）
 
 **B1.** `volatile` 保证的是：
 A. 原子性 + 可见性　B. 可见性 + 有序性　C. 只有原子性　D. 只有有序性
 
-> 答：
+> 答：B
 
 **B2.** `AtomicInteger.incrementAndGet()` 底层靠什么保证原子性？
 A. `synchronized`　B. `Lock`　C. CAS 指令　D. 数据库事务
 
-> 答：
+> 答：B
 
 **B3.** `Hashtable` 和 `ConcurrentHashMap` 的核心区别是：
 A. 前者不允许 null，后者允许　B. 前者锁整表，后者锁桶　C. 前者线程安全，后者不安全　D. 没有区别
 
-> 答：
+> 答：B
 
 **B4.** `CountDownLatch(5)` 中，主线程调 `await()`，第 3 个线程调 `countDown()` 之后：
 A. 主线程立刻继续　B. 主线程继续等，计数变为 4　C. 抛异常　D. 计数重置为 5
 
-> 答：
+> 答：B
 
 **B5.** 静态内部类单例为什么线程安全？
 A. 用了 `synchronized`　B. 用了 `volatile`　C. JVM 保证类初始化只执行一次　D. 不需要线程安全
 
-> 答：
+> 答：C
 
 ### C. 简答（3 题）
 
 **C1.** `volatile` 和 `synchronized` 的区别是什么？各解决什么问题？
 
-> 答：
+> 答：volatile只保证可见性和排序性，不加锁，不阻塞线程也不保证原子性。synchronized保证原子性和可见性，代价是会阻塞线程
 
 **C2.** DCL 单例里，`instance` 为什么必须加 `volatile`？请从"字节码三步 + 指令重排"的角度说。
 
-> 答：
+> 答：分配内存、调用构造器初始化、把引用赋值给instance，第二步和第三步可能会被指令重排，导致多线程状况下条件判断错误，导致NPE，而volatile禁止这种重排，保证初始化完才给别人看见
 
 **C3.** 用 `ConcurrentHashMap` 做词频统计，为什么 `get` 完再 `put` 是错的？应该用什么方法？
 
-> 答：
+> 答：get和put是两种独立操作，其中都可能被插入，应该用本就是复合的方法
 
 <details>
 <summary>参考答案</summary>

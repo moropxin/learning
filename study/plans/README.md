@@ -15,7 +15,7 @@
 | W3 | 11/09–11/15 | JavaSE 补课①集合 + Lambda/Stream | A | — | [week03](week03-JavaSE补课1-集合.md) |
 | W4 | 11/16–11/22 | JavaSE 补课②异常 + IO | A | — | [week04](week04-JavaSE补课2-异常与IO.md) |
 | W5 | 11/23–12/01 | **JavaSE 收官**：多线程 + 并发工具 + 反射/注解（顺延 2 天） | A | M2（12/01 总测） | [week05](week05-JavaSE收官-多线程与反射.md) |
-| W6 | 12/02–12/08 | **JavaWeb 核心速通**（Servlet/会话/Filter/JSON）+ 项目开工 | C | M3 起步 | [week06](week06-JavaWeb核心-Servlet与会话.md) |
+| W6 | 12/02–12/06 | **JavaWeb 核心速通**（Servlet/会话/Filter/JSON）+ 项目开工（压缩为 5 天） | C | M3 | [week06](week06-JavaWeb核心-Servlet与会话.md) |
 | W7 | 12/07–12/13 | **SpringBoot 最小可用 + 项目收口 + 简历 v0 + 投递启动** | C/D | M3、M4、M5 | [week07](week07-SpringBoot最小可用与项目收口.md) |
 | W8 | 12/14–12/20 | 投递 20+ + 八股第一轮 + 项目打磨 | E | — | [week08](week08-投递启动与八股一轮.md) |
 | W9 | 12/21–12/27 | 面试冲刺 + 八股第二轮 + 期末过渡 | E | 2 场真实/模拟面 | [week09](week09-面试冲刺与八股二轮.md) |
@@ -39,7 +39,7 @@
 | 里程碑 | 时间 | 验收标准 | 状态 |
 | --- | --- | --- | --- |
 | M1 MySQL 进阶 | 11/08 | 能讲 B+ 树、回表、索引失效、MVCC；闭卷 ≥34/40 | **部分通过 26.5/40**，W5 总测时补测 |
-| M2 JavaSE 收官 | 12/01 | 集合/异常/IO/多线程/反射能独立写；[卷1-JavaSE综合60题](Java/自检/卷1-JavaSE综合60题.md) ≥48 | ⬜ |
+| M2 JavaSE 收官 | 12/01 | 集合/异常/IO/多线程/反射能独立写；[卷1-JavaSE综合60题](Java/自检/卷1-JavaSE综合60题.md) ≥48 | **闭卷 52/60 通过** |
 | M3 CRUD 项目跑通 | 12/06 | Servlet 版：登录 + 3 个 CRUD 接口，Postman 验通 | ⬜ |
 | M4 SpringBoot 版可演示 | 12/13 | 三层 + MyBatis + 统一返回 + 拦截器，`java -jar` 可跑 | ⬜ |
 | M5 简历 v0 + 首批投递 | 12/13 | 一页简历 + GitHub README + 深圳 30 家岗位池 + 投递表 | ⬜ |

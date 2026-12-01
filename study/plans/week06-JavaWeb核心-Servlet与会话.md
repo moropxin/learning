@@ -1,6 +1,9 @@
 # W6 · JavaWeb 核心速通（Servlet + 会话 + JSON）
 
-> 2026-12-02（三）– 12-08（二）｜档位：C 框架课｜里程碑：**M3 Web CRUD 跑通**
+> 2026-12-02（三）– 12-06（日）｜档位：C 框架课｜里程碑：**M3 Web CRUD 跑通**
+
+> ⚠️ **本周压缩为 5 天**：W5 顺延 2 天，而 12/13 的"简历 v0 + 首批投递"是硬截点不能推。
+> 所以 JavaWeb 从 7 天压成 5 天——**每天多花 15 分钟敲代码**，且不做"纯 Servlet 版完整项目"，直接为 W7 的 SpringBoot 版铺路（表结构、登录态、统一返回这三样在 W7 会原样复用）。
 
 > 这周只为一件事服务：**12 月 13 日之前，你能端着电脑演示一个"带登录、能增删改查"的 Web 项目。**
 > 所以 JSP、EL、JSTL 全部跳过（黑马新版本身也在弱化），只学 HTTP → Servlet → 会话 → Filter → JSON 这一条最短路径。
@@ -11,7 +14,7 @@
 2. 会写 Servlet（注解方式 `@WebServlet`），处理 GET/POST、拿参数、返回 JSON。
 3. 会区分转发/重定向，会用 Cookie/Session 做登录态。
 4. 会写 Filter，做一个"未登录跳登录页"的拦截。
-5. 12/05 起开工自选项目：3 张表、三层包结构、第一天出第一个查询接口。
+5. 12/06（周日）开工自选项目：3 张表、三层包结构、至少 4 个接口 Postman 通。（压缩后项目日只有 1 天，剩下 2 天在 W7 D1–D2 继续，因为 W7 本来就要用 SpringBoot 重写同样的功能）
 
 ## 二、时间节奏（C 档：看课 90 + 敲代码 60 + 算法 25 + 记录 5 = 180 分钟）
 
@@ -26,13 +29,11 @@
 
 | 天 | 今日目标 | 看课章节 | 动手任务 | 验收标准 |
 | --- | --- | --- | --- | --- |
-| 一 11/30 | HTTP + Tomcat + 第一个 Servlet | HTTP 协议、Tomcat 目录、`@WebServlet` | IDEA 建 Maven Web 工程，写 `/hello` 返回一段中文 | 浏览器访问不乱码 |
-| 二 12/01 | Servlet 生命周期 + 参数 + 响应 | `init/service/destroy`、`getParameter`、`setContentType` | 写 `/login` 接收用户名密码，返回 JSON 字符串 | Postman 能看到 JSON |
-| 三 12/02 | 转发重定向 + 四大作用域 + 会话 | `forward`/`sendRedirect`、request/session/application | 登录成功后把用户存 Session，`/me` 读出来 | 能说清转发与重定向的 3 点区别 |
-| 四 12/03 | Filter + 登录校验 | `Filter` 生命周期、`chain.doFilter` | 写登录校验 Filter，未登录访问 `/me` 跳登录 | 能说出过滤器与拦截器的区别（先有个印象） |
-| 五 12/04 | JSON + 前后端分离 | Jackson、统一返回体、跨域概念 | 用 Jackson 把对象转 JSON；封装 `Result{code,msg,data}` | 三个接口返回格式统一 |
-| 六 12/05 | **项目开工**：需求 + 建库 + 三层 | — | 定需求（3 张表，如用户/商品/订单）、建库建表、建 `controller/service/mapper` 包 | 表建好，能连上数据库 |
-| 日 12/06 | 项目第一批接口 | — | 列表 + 新增 + 删除 三个接口，Postman 全部跑通 | 6 个接口可用（含登录、详情） |
+| 三 12/02 | HTTP + Tomcat + 第一个 Servlet | HTTP 协议、Tomcat 目录、`@WebServlet` | 建 Maven Web 工程，写 `/hello` 返回一段中文 | 浏览器访问不乱码 |
+| 四 12/03 | Servlet 生命周期 + 参数 + 响应 + JSON | `init/service/destroy`、`getParameter`、`setContentType`、Jackson | 写 `/login` 接收用户名密码，返回 JSON | Postman 能看到 JSON |
+| 五 12/04 | 转发重定向 + 四大作用域 + 会话 | `forward`/`sendRedirect`、request/session/application、Cookie | 登录成功后把用户存 Session，`/me` 读出来 | 能说清转发与重定向的 3 点区别 |
+| 六 12/05 | Filter + 登录校验 + 统一返回体 | `Filter` 生命周期、`chain.doFilter` | 未登录访问 `/me` 跳登录；封装 `Result{code,msg,data}` | 三个接口返回格式统一 |
+| 日 12/06 | **项目开工**：建库 + 三层 + 第一批接口 | — | 定 3 张表（用户/商品/订单）、建表、`controller/service/mapper` 包、列表 + 新增 + 删除 | 至少 4 个接口 Postman 通 → **M3** |
 
 ## 四、本周产出
 

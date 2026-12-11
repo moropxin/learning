@@ -457,23 +457,23 @@ flowchart TB
 
 **1.** Servlet 类需要写 `main` 方法才能运行。（ ）
 
-> 答：
+> 答：错
 
 **2.** 一个 Servlet 在 Tomcat 里只有一个实例，但可能被多个线程同时调用。（ ）
 
-> 答：
+> 答：对
 
 **3.** `resp.setContentType("text/html;charset=UTF-8")` 写在 `getWriter()` 之后也没问题。（ ）
 
-> 答：
+> 答：错，getwriter之后编码形式就确定下来了
 
 **4.** Tomcat 10 里 `HttpServlet` 的包名是 `javax.servlet.http`。（ ）
 
-> 答：
+> 答：错，tomcat10+才是`javax.servlet.http`，往前的版本是javax
 
 **5.** GET 请求的参数放在请求体里。（ ）
 
-> 答：
+> 答：错，get请求在url字符串里，post才是放在请求体
 
 ### 选择（5 题，每题 1 分）
 
@@ -483,12 +483,12 @@ B. war 包名不是 `web-demo`
 C. Tomcat 没启动
 D. `doGet` 方法里没有 `out.flush()`
 
-> 答：
+> 答：D
 
 **7.** Servlet 的 `init()` 方法执行次数是：
 A. 每次请求一次　B. 整个应用生命周期内一次　C. 两次　D. 从不执行
 
-> 答：
+> 答：B
 
 **8.** 关于 `scope=provided`，正确的是：
 A. 编译和运行都需要，且打包进 war
@@ -496,12 +496,12 @@ B. 编译需要，运行时由 Tomcat 提供，不打包
 C. 只在运行时需要
 D. 完全不需要这个依赖
 
-> 答：
+> 答：B
 
 **9.** 只写了 `doPost`，用浏览器地址栏访问该路径，会得到：
 A. 200　B. 404　C. 405　D. 500
 
-> 答：
+> 答：C
 
 **10.** 下列哪个是"响应"阶段中文乱码的直接原因：
 A. 请求没有设 `setCharacterEncoding`
@@ -509,22 +509,22 @@ B. 响应没有设 `Content-Type` 的 charset
 C. JDK 版本太低
 D. 没有写 `out.flush()`
 
-> 答：
+> 答：B
 
 ### 简答（3 题，每题 2 分）
 
 **11.** 用自己的话说清"Tomcat 帮你做了什么"（至少 3 件事）。
 
-> 答：
+> 答：监听端口，接受TCP链接。把http文本解析为 `HttpServletRequest`/`HttpServletResponse` 对象。管理生命周期（init，destroy）
 
 **12.** 为什么 Servlet 里不建议用成员变量保存请求数据？
 
-> 答：
+> 答：因为单一变量多次访问，多个请求同时发生会引发并发问题
 
 **13.** 一次 HTTP 请求由哪三部分组成？响应呢？
 
-> 答：
-
+> 答：请求：请求行（方法+路径+协议）+请求头（键对值）+请求体（get有，post无）
+      响应：状态行（版本+状态码+原因）+响应头+响应体
 <details><summary><b>参考答案</b></summary>
 
 **判断**

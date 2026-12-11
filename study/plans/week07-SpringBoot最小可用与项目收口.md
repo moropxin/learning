@@ -1,6 +1,6 @@
 # W7 · SpringBoot 最小可用 + 项目收口 + 简历 v0 + 投递启动
 
-> 2026-12-15（二）– 12-21（一）｜档位：C/D｜里程碑：**M4 SpringBoot 可演示 + M5 简历 v0 + 首批投递**
+> 2026-12-15（二）– 12-21（一）｜档位：C/D｜里程碑：**12/15 简历 v0 开写并开始投递**、**M4 SpringBoot 可演示 + M5 首批投递（12/21）**
 
 > **本周是整个计划的分水岭。** 七天里你要同时完成四件事：Maven → SpringBoot 最小可用 → MyBatis 打通数据库 → 简历 v0 与投递表。
 > 学框架的标准是"**能写三层、能连库、能返回统一 JSON**"，不是"懂自动配置原理"。原理留给春招前的八股阶段。
@@ -26,13 +26,13 @@
 
 | 天 | 今日目标 | 看课章节 | 动手任务 | 验收标准 |
 | --- | --- | --- | --- | --- |
-| 一 12/07 | Maven + SpringBoot 起步 | Maven 坐标/依赖/生命周期、start.spring.io | 建工程，写 `/hello` 返回 JSON；看启动日志里的 Tomcat 端口 | `mvn spring-boot:run` 能起 |
-| 二 12/08 | 三层结构 + 参数接收 | `@RestController`、`@RequestBody`、`@PathVariable` | 把昨天 Servlet 的 3 个接口改成 SpringBoot 版 | 接口行为不变 |
-| 三 12/09 | MyBatis 连库 | 注解 Mapper、XML Mapper、`#{}` vs `${}`、PageHelper | 用 MyBatis 查出商品列表，加分页 | 能查到数据且分页正确 |
-| 四 12/10 | 登录 + 拦截器 + 全局异常 | `HandlerInterceptor`、`@RestControllerAdvice` | 登录接口发 token（简易 JWT 或 UUID+Redis 先不做，用 Session 也行）；拦截器校验 | 未登录访问返回 401 |
-| 五 12/11 | 项目收口 | — | 补齐改/查详情/条件查询；`mvn package` 打成 jar 跑一遍 | 8 个接口全部可用 |
-| 六 12/12 | **简历 v0 + 仓库打磨** | — | 一页简历（技能/项目/C 语言与数据结构/蓝桥杯）；GitHub README 加架构图与接口表 | 简历能让陌生人 30 秒看懂你做过什么 |
-| 日 12/13 | **投递表 + 演示录屏** | — | BOSS 直聘筛"深圳 Java 实习"30 家入表；录 3 分钟项目演示 | 投递表有 30 行；演示能讲清"我做了什么" |
+| 二 12/15 | Maven + SpringBoot 起步 **+ 简历 v0 开写** | Maven 坐标/依赖/生命周期、start.spring.io | 建工程，写 `/hello` 返回 JSON；**晚上 30 分钟**：把简历七行骨架填出草稿（教育/技能/项目/其他） | `mvn spring-boot:run` 能起；简历七行都有字 |
+| 三 12/16 | 三层结构 + 参数接收 **+ 开始投递** | `@RestController`、`@RequestBody`、`@PathVariable` | 把 Servlet 版 3 个接口改成 SpringBoot 版；**投 3 家 B/C 档练手**（不心疼、目标是拿面试反馈） | 接口行为不变；投递记录 3 行 |
+| 四 12/17 | MyBatis 连库 | 注解 Mapper、XML Mapper、`#{}` vs `${}`、PageHelper | 用 MyBatis 查出商品列表，加分页；**投 3 家** | 能查到数据且分页正确 |
+| 五 12/18 | 登录 + 拦截器 + 全局异常 | `HandlerInterceptor`、`@RestControllerAdvice` | 登录接口用 Session 发登录态；拦截器校验；**投 3 家** | 未登录访问返回 401 |
+| 六 12/19 | 项目收口 | — | 补齐改/查详情/条件查询；`mvn package` 打成 jar 跑一遍；**简历补项目 3 条技术点** | 8 个接口全部可用 |
+| 日 12/20 | **简历 v0 定稿 + 岗位池 30 家** | — | 一页简历定稿（含 C 语言/数据结构/力扣题数，**蓝桥杯无奖不写**）；GitHub README 加架构图与接口表；录 3 分钟演示；BOSS 筛"深圳 Java 实习"30 家入表 | 陌生人 30 秒看懂；岗位池 30 行 |
+| 一 12/21 | **A 档批量投递 + M4/M5 达成** | — | 首批 A 档 10 家投出去；更新投递记录与状态 | M4 可演示、M5 首批投递已完成 |
 
 ## 四、本周产出
 

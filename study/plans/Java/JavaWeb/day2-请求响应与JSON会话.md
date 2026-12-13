@@ -340,32 +340,32 @@ public class MeServlet extends HttpServlet {
 
 **1.** `getParameter` 取不到值时返回空字符串 `""`。（ ）
 
-> 答：
+> 答：错
 
 **2.** 重定向后 `request` 域里的数据还能拿到。（ ）
 
-> 答：
+> 答：错
 
 **3.** `getSession()` 和 `getSession(false)` 的区别是：前者没有就创建，后者没有返回 `null`。（ ）
 
-> 答：
+> 答：对
 
 **选择（3 题）**
 
 **4.** 登录成功后跳首页，应使用：
 A. `forward`　B. `sendRedirect`　C. `getRequestDispatcher`　D. `setAttribute`
 
-> 答：
+> 答：B
 
 **5.** 返回 JSON 时，`Content-Type` 应设为：
 A. `text/html;charset=UTF-8`　B. `application/json;charset=UTF-8`　C. `text/plain`　D. 不用设
 
-> 答：
+> 答：B
 
 **6.** 下列哪个**不是** session 的特征：
 A. 数据存在服务器　B. 靠 JSESSIONID 认人　C. 浏览器关闭就一定立即失效　D. 默认 30 分钟不活动过期
 
-> 答：
+> 答：C
 
 **简答（2 题）**
 
